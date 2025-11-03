@@ -1,0 +1,325 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Mahajani&display=swap');
+
+:root {
+    --white: #fffffe;
+    --dark-blue: #094067;
+    --black: #5f6c7b;
+    --light-blue: #3da9fc;
+    --secondary-blue: #90b4ce;
+    --baby-blue: #d8eefe;
+    --sky-blue: #3da9fc;
+    --pink: #ef4565;
+}
+
+body{
+    padding:11%;
+}
+
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+.login-text {
+    font-family: "Roboto", sans-serif;
+}
+
+.social-login .facebook {
+    text-decoration: none;
+    position: relative;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 10px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: inline-block;
+    padding-right: 5px;
+    border: none;
+    background: var(--pink);
+    background-image: url("../img/icons8-windows-10-30.png");
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+    .social-login .facebook:hover {
+        box-shadow: 0px 4px 11px 4px rgba(144, 180, 206,0.3);
+        display:flex;
+        top: -5%;
+    }
+
+.windows-title {
+    padding-left: 6px;
+}
+
+.windows {
+    display: flex;
+    margin: 5px;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+.mt-4, .my-4 {
+    margin-top: 1.5rem !important;
+}
+
+.d-block {
+    display: block !important;
+}
+
+.login {
+    font-family: "Roboto", sans-serif;
+    color: #b3b3b3;
+    font-size: -0.25rem;
+}
+
+.forgot {
+    font-size: 1.3rem;
+}
+
+.title-login {
+    font-family: "Roboto", sans-serif;
+    font-size: 4rem;
+    color: var(--dark-blue);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    background-color: var(--light-blue);
+    border-color: var(--light-blue);
+    border-radius: 500px;
+}
+
+    .btn-block:hover {
+        background-color: var(--secondary-blue);
+        border-color: var(--secondary-blue);
+    }
+
+.forgot {
+    font-family: "Roboto", sans-serif;
+    font-size: 15px;
+    padding: 5% 0 10px 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+    .forgot .forgot-pass {
+        color: var(--dark-blue);
+        text-decoration: none;
+        padding: 5% 0 5% 0;
+    }
+
+        .forgot .forgot-pass:hover {
+            color: var(--secondary-blue);
+        }
+
+
+*Quita estilos de bootstrap a modal*/
+.modal-header, .modal-footer, .modal-body {
+    border: none;
+    color: black;
+}
+
+
+/*inputs de texto*/
+.input-modal {
+    display: grid;
+    justify-items: center;
+    grid-gap: 10px;
+}
+
+.title-text {
+    letter-spacing: 0.1rem;
+    color: var(--black);
+}
+
+.input-files {
+    margin-top: 28px;
+}
+
+.input-text {
+    border: none;
+    border-bottom: 5px solid var(--secondary-blue);
+    padding: 1%;
+    margin: 1%;
+    width: 280px;
+    color: var(--black);
+}
+
+
+    .input-text:focus {
+        outline: none;
+        border-bottom: 5px solid var(--light-blue);
+    }
+
+
+.text-info-card {
+    border: none;
+    border-bottom: 5px solid var(--secondary-blue);
+    padding: 1%;
+    margin: 1%;
+    width: 280px;
+    color: var(--black);
+}
+
+.input-text:focus {
+    outline: none;
+}
+
+
+.modal-dialog-confirm {
+    width: 353px;
+}
+
+.modal-confirm h4, .modal-error h4, .modal-tittle-actions, .modal-delete h4 {
+    text-align: center;
+    font-size: 26px;
+    margin: 40px 0 -15px;
+    color: var(--dark-blue);
+    letter-spacing: 2px;
+}
+
+.modal-tittle-actions {
+    margin: -52px 0 -15px
+}
+
+.w-100 {
+    width: 100% !important;
+}
+
+.text-center {
+    text-align: center !important;
+    color: var(--black);
+    font-size: 14px;
+}
+
+.modal-confirm .icon-box {
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    top: -21%;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    z-index: 9;
+    background: #82ce34;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+
+    .modal-confirm .icon-box div, .modal-error .icon-box div {
+        font-size: 58px;
+        position: relative;
+        top: 3px;
+    }
+
+.modal-error .icon-box div {
+    top: 8px;
+}
+
+.btn-success {
+    color: #fff;
+    background-color: rgb(130,206,52);
+    border-color: rgb(130,206,52);
+}
+
+.btn-danger {
+    color: #fff;
+    background-color: #f15e5e;
+    border-color: #f15e5e;
+}
+
+.modal-error .icon-box {
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    top: -21%;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    z-index: 9;
+    background: #ef513a;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+.modal-delete .icon-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95px;
+    height: 95px;
+    position: relative;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    top: 6%;
+}
+
+.modal-error .material-icons, .modal-delete .material-icons {
+    top: -10px;
+}
+
+.modal-error .btn:hover, .modal-error .btn:focus {
+    background: #da2c12;
+    outline: none;
+}
+
+.modal-dialog {
+    width: 450px;
+}
+
+.modal-confirm .btn-secondary {
+    background: #c1c1c1;
+}
+
+.modal-delete .btn-danger, .modal-delete .btn-close {
+    width: 108px;
+}
+
+.modal-footer, .modal-footer {
+    display: flex;
+    justify-content: center;
+}
+
+
+.btn-modal, .close-modal {
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    width: 108px;
+    padding: 6px 0px;
+}
+
+.btn-modal {
+    background-color: var(--pink);
+    color: var(--white);
+}
+
+.close-modal {
+    background-color: rgba(95, 108, 123,0.5);
+    color: var(--white);
+}
+.close-modal-header {
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    color: var(--pink);
+    font-size: 22px;
+}

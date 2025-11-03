@@ -1,0 +1,43 @@
+﻿using HelpDesk.Commands.Interface;
+using HelpDesk.CustomExceptions;
+using HelpDesk.Entities;
+using HelpDesk.Mappers;
+using HelpDesk.Services.Database.Interface;
+using System;
+using System.Web.UI.WebControls;
+
+namespace HelpDesk.Commands.Implementation.Sistem.Commands
+{
+    public class FillDropdownCommand : ICommand<string>
+    {
+        private readonly IDatabase _database;
+        private string command = string.Empty;
+        private readonly DropDownList _list;
+        private readonly string _field;
+
+        public FillDropdownCommand(IDatabase database, DropDownList list, string field)
+        {
+            _database = database;
+            _list = list;
+            _field = field;
+        }
+
+
+        public void Execute(string entity)
+        {
+            try
+            {
+                command = "select * from Sistema";
+                var result = _database.select(command, "Sistema");
+                _list.DataSource = SistemMapper.TableToList(result);
+                _list.DataTextField = _field;
+                _list.DataValueField = _field;
+                _list.DataBind();
+            }
+            catch (Exception)
+            {
+                throw new CustomException("Disculpe ha ocurrido un error conectando con el servidor, intente más tarde");
+            }
+        }
+    }
+}

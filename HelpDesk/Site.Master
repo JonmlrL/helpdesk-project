@@ -1,0 +1,167 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="HelpDesk.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %></title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/img/icon.png" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" runat="server" href="~/Content/Style.css">
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <form runat="server" id="form">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="bootstrap" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar icon-one"></span>
+                        <span class="icon-bar icon-two"></span>
+                        <span class="icon-bar icon-three"></span>
+                    </button>
+                </div>
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                       <li><a runat="server" href="~/View/Inicio">Inicio</a></li>
+
+<%--                        <li><a runat="server" href="~/View/ProblemaFrecuente">Problemas Frecuentes</a></li>--%>
+
+                         <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Solicitudes
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown" runat="server">
+                                <div>
+                                   <a runat="server" href="~/View/Solicitud" class="link-navbar">Incidencias</a>
+                                </div>
+                                 <div>
+                                  <a runat="server" href="~/View/SolicitudAsignacion" class="link-navbar">Requerimientos</a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                            </div>
+                        </li>
+
+
+                        <li id="solicitudes" runat="server" class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Asignaciones
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown" runat="server">
+                                <div>
+                                   <a  id="asignacionOn" runat="server" href="~/View/AsignacionActiva" class="link-navbar">Asignaciones Activas</a>
+                                </div>
+                                 <div>
+                                   <a id="asignacionOff" runat="server" href="~/View/AsignacionInactiva" class="link-navbar">Asignaciones Inactivas</a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                            </div>
+                        </li>
+                        <li  id="sistema" class="nav-item dropdown" runat="server">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Adm. de Sistemas
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <div>
+                                    <a runat="server" href="~/View/Sistema" class="link-navbar" >Sistemas</a>
+                                </div>
+                                <div>
+                                   <a runat="server" href="~/View/Permiso" class="link-navbar">Permisos</a>
+                                </div>
+                                 <div>
+                                  <a runat="server" href="~/View/Acceso" class="link-navbar">Acceso</a>
+                                </div>
+                                 <div>
+                                  <a runat="server" href="~/View/Espacio" class="link-navbar">Espacio</a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                            </div>
+                        </li>
+                         <li  id="equipo" class="nav-item dropdown" runat="server">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Inventario
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <div>
+                                    <a runat="server" href="~/View/TipoEquipo" class="link-navbar">Tipos de Equipo</a>
+                                </div>
+                                <div>
+                                   <a runat="server" href="~/View/Equipo" class="link-navbar">Equipos</a>
+                                </div>
+                                 <div>
+                                   <a runat="server" href="~/View/Computadora" class="link-navbar">Computadoras</a>
+                                </div>
+                                <div>
+                                  <a runat="server" href="~/View/Inventario" class="link-navbar">Recuento</a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                            </div>
+                        </li>
+
+                        <li class="nav-item dropdown menu-perfil">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="ref"></span>
+                                <img class="perfil-dropdown" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA70lEQVR4nO3UQUrDQBSH8R8umqVdWrrWK+hJxEPYHsNuRPFAurR1ZfEAuinVlUUUXVYGJiCCdNJObCn54A8heeGbl8wbGjaUAn2M8BETrnvxWS10Mcb8j9zHmqwUC6Q/5Vk77ydIy5zmFN9VEA9zit8riENtNuYVs5aO37biH/fWtauLOKMpc9ySme4CeS0nV0krfsph3HAht/Fe9k4b/pUdHGGAGzzjK2aKa5zhMNauTAcXeKkwx2FR59hbRtjGFT6XOKfLhHcvsZsqPcDTCsLfecR+ivgho7TMOEU8rUE8SRGfYJZR+orjFHHDdvENyZP0ibBvoI8AAAAASUVORK5CYII=" />
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <div>
+                                    <a runat="server" class="link-navbar" href="~/View/CambiarContraseña">Cambiar Clave</a>
+                                </div>
+                                <div>
+                                    <asp:Button ID="Button1" class="logout link-navbar" runat="server" Text="Cerrar Sesión" OnClick="LogOut" />
+                                </div>
+                                <div class="dropdown-divider"></div>
+                            </div>
+                        </li>
+
+                        <li style="padding-top: 8px;">
+                            <asp:Label class="LabelPopUp mb-4 login info perfil" ID="txtUsername" runat="server" Text="Label"></asp:Label>
+                            <br />
+                            <asp:Label class="LabelPopUp mb-4 login info perfil" ID="txtTipo" runat="server" Text="Label"></asp:Label>
+                        </li>
+
+
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container body-content" id="body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> - HelpDesk</p>
+            </footer>
+        </div>
+
+    </form>
+</body>
+</html>

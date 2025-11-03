@@ -1,0 +1,636 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6FFED356-88C4-411C-9FC8-1F5E0F0BD806}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HelpDesk</RootNamespace>
+    <AssemblyName>HelpDesk</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44378</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.2.1\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="FirebaseAdmin, Version=2.4.0.0, Culture=neutral, PublicKeyToken=97c8d00c348326ed, processorArchitecture=MSIL">
+      <HintPath>..\packages\FirebaseAdmin.2.4.0\lib\net461\FirebaseAdmin.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentValidation, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.11.7.1\lib\netstandard2.0\FluentValidation.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Api.Gax, Version=4.4.0.0, Culture=neutral, PublicKeyToken=3ec5ea7f18953e47, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Api.Gax.4.4.0\lib\net462\Google.Api.Gax.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Api.Gax.Rest, Version=4.4.0.0, Culture=neutral, PublicKeyToken=3ec5ea7f18953e47, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Api.Gax.Rest.4.4.0\lib\net462\Google.Api.Gax.Rest.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis, Version=1.61.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.1.61.0\lib\net45\Google.Apis.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth, Version=1.61.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Auth.1.61.0\lib\net461\Google.Apis.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth.PlatformServices, Version=1.61.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Auth.1.61.0\lib\net461\Google.Apis.Auth.PlatformServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Core, Version=1.61.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Core.1.61.0\lib\net45\Google.Apis.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.PlatformServices, Version=1.61.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.1.61.0\lib\net45\Google.Apis.PlatformServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Storage.v1, Version=1.61.0.3112, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Storage.v1.1.61.0.3112\lib\net45\Google.Apis.Storage.v1.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Cloud.Storage.V1, Version=4.6.0.0, Culture=neutral, PublicKeyToken=185c282632e132a0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Cloud.Storage.V1.4.6.0\lib\net462\Google.Cloud.Storage.V1.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="MailKit, Version=4.2.0.0, Culture=neutral, PublicKeyToken=4e064fe7c44a8f1b, processorArchitecture=MSIL">
+      <HintPath>..\packages\MailKit.4.2.0\lib\net47\MailKit.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.6.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="MimeKit, Version=4.2.0.0, Culture=neutral, PublicKeyToken=bede1c8a46c66814, processorArchitecture=MSIL">
+      <HintPath>..\packages\MimeKit.4.2.0\lib\net47\MimeKit.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=1.2.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.1.7.1\lib\net461\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Formats.Asn1, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Formats.Asn1.7.0.0\lib\net462\System.Formats.Asn1.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="AspNet.ScriptManager.bootstrap">
+      <HintPath>..\packages\AspNet.ScriptManager.bootstrap.3.4.1\lib\net45\AspNet.ScriptManager.bootstrap.dll</HintPath>
+    </Reference>
+    <Reference Include="AspNet.ScriptManager.jQuery">
+      <HintPath>..\packages\AspNet.ScriptManager.jQuery.3.4.1\lib\net45\AspNet.ScriptManager.jQuery.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.MSAjax">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.MSAjax.5.0.0\lib\net45\Microsoft.ScriptManager.MSAjax.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.WebForms">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.WebForms.5.0.0\lib\net45\Microsoft.ScriptManager.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Abstractions, Version=5.11.7.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.11.10\lib\net47\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.11.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.11.10\lib\net47\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Web.Optimization.WebForms">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.WebForms.1.1.3\lib\net45\Microsoft.AspNet.Web.Optimization.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.FriendlyUrls">
+      <HintPath>..\packages\Microsoft.AspNet.FriendlyUrls.Core.1.0.2\lib\net45\Microsoft.AspNet.FriendlyUrls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\Home.css" />
+    <Content Include="Content\Login.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\Style.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="img\add-img.jpg" />
+    <Content Include="img\app-img.jpg" />
+    <Content Include="img\card1Home.jpg" />
+    <Content Include="img\card2Home.jpg" />
+    <Content Include="img\card3Home.jpg" />
+    <Content Include="img\card4Home.jpg" />
+    <Content Include="img\card5Home.jpg" />
+    <Content Include="img\card6Home.jpg" />
+    <Content Include="img\icon.png" />
+    <Content Include="img\icons8-windows-10-30.png" />
+    <Content Include="img\login-img.jpg" />
+    <Content Include="img\Login.jpg" />
+    <Content Include="img\logo.png" />
+    <Content Include="img\update-img.jpg" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\paginationCards.js" />
+    <Content Include="Scripts\PaginationTables.js" />
+    <Content Include="Scripts\permissionsAssigment.js" />
+    <Content Include="Scripts\permissionsProblems.js" />
+    <Content Include="Scripts\permissionsRequest.js" />
+    <Content Include="Scripts\Request.js" />
+    <Content Include="Scripts\script.js" />
+    <Content Include="Scripts\WebForms\DetailsView.js" />
+    <Content Include="Scripts\WebForms\Focus.js" />
+    <Content Include="Scripts\WebForms\GridView.js" />
+    <Content Include="Scripts\WebForms\Menu.js" />
+    <Content Include="Scripts\WebForms\MenuStandards.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjax.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxApplicationServices.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxComponentModel.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxCore.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxGlobalization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxHistory.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxNetwork.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxSerialization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxTimer.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebForms.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebServices.js" />
+    <Content Include="Scripts\WebForms\SmartNav.js" />
+    <Content Include="Scripts\WebForms\TreeView.js" />
+    <Content Include="Scripts\WebForms\WebForms.js" />
+    <Content Include="Scripts\WebForms\WebParts.js" />
+    <Content Include="Scripts\WebForms\WebUIValidation.js" />
+    <Content Include="Site.Master" />
+    <Content Include="ViewSwitcher.ascx" />
+    <Content Include="View\Acceso.aspx" />
+    <Content Include="View\AsignacionInactiva.aspx" />
+    <Content Include="View\AsignacionActiva.aspx" />
+    <Content Include="View\CambiarContraseña.aspx" />
+    <Content Include="View\Inicio.aspx" />
+    <Content Include="View\SolicitudAsignacion.aspx" />
+    <Content Include="View\Computadora.aspx" />
+    <Content Include="View\Equipo.aspx" />
+    <Content Include="View\Espacio.aspx" />
+    <Content Include="View\Inventario.aspx" />
+    <Content Include="View\Permiso.aspx" />
+    <Content Include="View\ProblemaFrecuente.aspx" />
+    <Content Include="View\Sistema.aspx" />
+    <Content Include="View\Solicitud.aspx" />
+    <Content Include="View\TipoEquipo.aspx" />
+    <Content Include="Web.config" />
+    <Content Include="Bundle.config" />
+    <Content Include="Site.Mobile.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BussinessLogic\AssignmentLogic.cs" />
+    <Compile Include="BussinessLogic\AccessLogic.cs" />
+    <Compile Include="BussinessLogic\PermissionLogic.cs" />
+    <Compile Include="BussinessLogic\DeviceLogic.cs" />
+    <Compile Include="BussinessLogic\RequestLogic.cs" />
+    <Compile Include="BussinessLogic\SpaceLogic.cs" />
+    <Compile Include="BussinessLogic\StockLogic.cs" />
+    <Compile Include="BussinessLogic\SistemLogic.cs" />
+    <Compile Include="BussinessLogic\ProblemLogic.cs" />
+    <Compile Include="BussinessLogic\DeviceTypeLogic.cs" />
+    <Compile Include="BussinessLogic\UserLogic.cs" />
+    <Compile Include="Commands\Implementation\Access\Commands\AddAccessCommand.cs" />
+    <Compile Include="Commands\Implementation\Access\Commands\DeleteAccessCommand.cs" />
+    <Compile Include="Commands\Implementation\Access\Commands\UpdateAccessCommand.cs" />
+    <Compile Include="Commands\Implementation\Access\Queries\QuerieAccessCommand.cs" />
+    <Compile Include="Commands\Implementation\Access\Commands\FillDropdownCommand.cs" />
+    <Compile Include="Commands\Implementation\Activity\Command\AddActivityCommand.cs" />
+    <Compile Include="Commands\Implementation\Activity\Command\ChangeStatusActivityCommand.cs" />
+    <Compile Include="Commands\Implementation\Activity\Command\SendActivityMailCommand.cs" />
+    <Compile Include="Commands\Implementation\Activity\Queries\QuerieActivityCommand.cs" />
+    <Compile Include="Commands\Implementation\Assignment\Commands\AddAssignmentCommand.cs" />
+    <Compile Include="Commands\Implementation\Assignment\Commands\ChangeStatusCommand.cs" />
+    <Compile Include="Commands\Implementation\Assignment\Commands\SendAssignmentMailCommand.cs" />
+    <Compile Include="Commands\Implementation\Assignment\Queries\QuerieAssigmentByRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Assignment\Queries\QuerieAssignmentOFFCommand.cs" />
+    <Compile Include="Commands\Implementation\Assignment\Queries\QuerieAssignmentCommand.cs" />
+    <Compile Include="Commands\Implementation\Computer\Command\AddComputerCommand.cs" />
+    <Compile Include="Commands\Implementation\Computer\Command\UpdateComputerCommand.cs" />
+    <Compile Include="Commands\Implementation\Computer\Queries\QuerieComputerCommand.cs" />
+    <Compile Include="Commands\Implementation\DeviceTypes\Commands\FillOtherDeviceDropdownCommand.cs" />
+    <Compile Include="Commands\Implementation\DeviceTypes\Commands\FillDropdownCommand.cs" />
+    <Compile Include="Commands\Implementation\Device\Commands\AddDeviceWithoutSerialCommand.cs" />
+    <Compile Include="Commands\Implementation\Device\Commands\FillDeviceDropdownCommand.cs" />
+    <Compile Include="Commands\Implementation\Device\Commands\FillDeviceListBoxCommand.cs" />
+    <Compile Include="Commands\Implementation\Files\Command\AddFileToRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Login\Queries\LoginUserPassCommand.cs" />
+    <Compile Include="Commands\Implementation\Login\Queries\LoginWindowsCommand.cs" />
+    <Compile Include="Commands\Implementation\Parameters\Queries\QuerieEmailCommand.cs" />
+    <Compile Include="Commands\Implementation\Permission\Commands\AddPermissionCommand.cs" />
+    <Compile Include="Commands\Implementation\Permission\Commands\DeletePermissionCommand.cs" />
+    <Compile Include="Commands\Implementation\Permission\Commands\UpdatePermissionCommand.cs" />
+    <Compile Include="Commands\Implementation\Permission\Queries\QueriePermissionCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\AddRequestAsignmentDeviceCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\AddRequestDeviceCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\AddRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\ChangeStatusDeclineRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\CheckRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\CloseRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\ChangeStatusRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\SendRequestDeviceMailCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\SendDeclineRequestMailCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Commands\SendRequestSistemMailCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieRequestAssignmentEspecificUserCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieRequestAssignmentCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieAllRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieRequestEspecificUserCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieRequestStatusCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieRequestPendingCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieRequestFinishedCommand.cs" />
+    <Compile Include="Commands\Implementation\Sistem\Commands\FillDropdownCommand.cs" />
+    <Compile Include="Commands\Implementation\Request\Queries\QuerieRequestCommand.cs" />
+    <Compile Include="Commands\Implementation\Sistem\Commands\AddSistemCommand.cs" />
+    <Compile Include="Commands\Implementation\Sistem\Commands\DeleteSistemCommand.cs" />
+    <Compile Include="Commands\Implementation\Sistem\Commands\UpdateSistemCommand.cs" />
+    <Compile Include="Commands\Implementation\Sistem\Queries\QuerieSistemCommand.cs" />
+    <Compile Include="Commands\Implementation\Problem\Commands\AddProblemCommand.cs" />
+    <Compile Include="Commands\Implementation\Problem\Commands\DeleteProblemCommand.cs" />
+    <Compile Include="Commands\Implementation\Problem\Commands\UpdateProblemCommand.cs" />
+    <Compile Include="Commands\Implementation\Problem\Queries\QuerieProblemCommand.cs" />
+    <Compile Include="Commands\Implementation\DeviceTypes\Commands\AddDeviceTypeCommand.cs" />
+    <Compile Include="Commands\Implementation\DeviceTypes\Commands\DeleteDeviceTypeCommand.cs" />
+    <Compile Include="Commands\Implementation\DeviceTypes\Commands\UpdateDeviceTypeCommand.cs" />
+    <Compile Include="Commands\Implementation\DeviceTypes\Queries\QuerieDeviceTypeCommand.cs" />
+    <Compile Include="Commands\Implementation\Device\Commands\AddDeviceCommand.cs" />
+    <Compile Include="Commands\Implementation\Device\Commands\ChangeStatusDeviceCommand.cs" />
+    <Compile Include="Commands\Implementation\Device\Commands\UpdateDeviceCommand.cs" />
+    <Compile Include="Commands\Implementation\Device\Queries\QuerieDeviceCommand.cs" />
+    <Compile Include="Commands\Implementation\Space\Commands\AddSpaceCommand.cs" />
+    <Compile Include="Commands\Implementation\Space\Queries\QuerieSpaceCommand.cs" />
+    <Compile Include="Commands\Implementation\Stock\Commands\AddStockCommand.cs" />
+    <Compile Include="Commands\Implementation\Stock\Commands\DeleteStockCommand.cs" />
+    <Compile Include="Commands\Implementation\Stock\Commands\FillDeviceDropdownStockCommand.cs" />
+    <Compile Include="Commands\Implementation\Stock\Commands\UpdateStockCommand.cs" />
+    <Compile Include="Commands\Implementation\Stock\Queries\QuerieStockCommand.cs" />
+    <Compile Include="Commands\Implementation\Users\Command\ForgotPasswordCommand.cs" />
+    <Compile Include="Commands\Implementation\Users\Command\ChangePasswordCommand.cs" />
+    <Compile Include="Commands\Implementation\Users\Command\FillAllUserDropdownCommand.cs" />
+    <Compile Include="Commands\Implementation\Users\Command\FillUserDropdownCommand.cs" />
+    <Compile Include="Commands\Interface\ICommandQueries.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Commands\Interface\ICommand.cs" />
+    <Compile Include="Config\DependencyConfig.cs" />
+    <Compile Include="CustomExceptions\CustomException.cs" />
+    <Compile Include="CustomExceptions\ValidatorException.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\AccesoEntity.cs" />
+    <Compile Include="Entities\ActividadEntity.cs" />
+    <Compile Include="Entities\AdjuntoEntity.cs" />
+    <Compile Include="Entities\AsignacionEntity.cs" />
+    <Compile Include="Entities\Auxiliar\CambioClaveEntity.cs" />
+    <Compile Include="Entities\Auxiliar\ParametrosEntity.cs" />
+    <Compile Include="Entities\ComputadoraEntity.cs" />
+    <Compile Include="Entities\EquipoEntity.cs" />
+    <Compile Include="Entities\EspacioEntity.cs" />
+    <Compile Include="Entities\InventarioEntity.cs" />
+    <Compile Include="Entities\PermisoEntity.cs" />
+    <Compile Include="Entities\ProblemaFrecuenteEntity.cs" />
+    <Compile Include="Entities\SistemaEntity.cs" />
+    <Compile Include="Entities\SolicitudEntity.cs" />
+    <Compile Include="Entities\SolicitudEquipoEntity.cs" />
+    <Compile Include="Entities\SolicitudSistemaEntity.cs" />
+    <Compile Include="Entities\TipoEquipoEntity.cs" />
+    <Compile Include="Entities\TipoUsuarioEntity.cs" />
+    <Compile Include="Entities\UserEntity.cs" />
+    <Compile Include="Enums\Empresa.cs" />
+    <Compile Include="Enums\EstatusEquipo.cs" />
+    <Compile Include="Enums\EstatusSolicitud.cs" />
+    <Compile Include="Enums\Estatus.cs" />
+    <Compile Include="Enums\TipoComputadora.cs" />
+    <Compile Include="Enums\TipoSolicitud.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Mappers\ComputerMapper.cs" />
+    <Compile Include="Mappers\DeviceComputerMapper.cs" />
+    <Compile Include="Mappers\ParameterMapper.cs" />
+    <Compile Include="Mappers\FileMapper.cs" />
+    <Compile Include="Mappers\AssignmentMapper.cs" />
+    <Compile Include="Mappers\PasswordMapper.cs" />
+    <Compile Include="Mappers\RequestDeviceMapper.cs" />
+    <Compile Include="Mappers\PermissionMapper.cs" />
+    <Compile Include="Mappers\AccessMapper.cs" />
+    <Compile Include="Mappers\DeviceMapper.cs" />
+    <Compile Include="Mappers\ActivityMapper.cs" />
+    <Compile Include="Mappers\RequestMapper.cs" />
+    <Compile Include="Mappers\SpaceMapper.cs" />
+    <Compile Include="Mappers\UserMapper.cs" />
+    <Compile Include="Mappers\StockMapper.cs" />
+    <Compile Include="Mappers\SistemMapper.cs" />
+    <Compile Include="Mappers\ProblemMapper.cs" />
+    <Compile Include="Mappers\DeviceTypeMapper.cs" />
+    <Compile Include="Mappers\TipoUsuarioMapper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reports\AsignacionPrestamoEquipo.cs" />
+    <Compile Include="Services\Database\Implementation\SqlServerDatabase.cs" />
+    <Compile Include="Services\Database\Interface\IDatabase.cs" />
+    <Compile Include="Services\Email\Hotmail.cs" />
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.designer.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Utils\Access.cs" />
+    <Compile Include="Utils\Documents.cs" />
+    <Compile Include="Utils\Permissions.cs" />
+    <Compile Include="Utils\RandomPassword.cs" />
+    <Compile Include="Validators\PasswordValidator.cs" />
+    <Compile Include="Validators\ActivityValidator.cs" />
+    <Compile Include="Validators\SpaceValidator.cs" />
+    <Compile Include="Validators\AssignmentValidator.cs" />
+    <Compile Include="Validators\RequestValidator.cs" />
+    <Compile Include="Validators\DeviceValidator.cs" />
+    <Compile Include="Validators\StockValidator.cs" />
+    <Compile Include="Validators\PermissionValidator.cs" />
+    <Compile Include="Validators\AccessValidator.cs" />
+    <Compile Include="Validators\SistemValidator.cs" />
+    <Compile Include="Validators\ProblemValidator.cs" />
+    <Compile Include="Validators\DeviceTypeValidator.cs" />
+    <Compile Include="ViewSwitcher.ascx.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.designer.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Acceso.aspx.cs">
+      <DependentUpon>Acceso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Acceso.aspx.designer.cs">
+      <DependentUpon>Acceso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\AsignacionInactiva.aspx.cs">
+      <DependentUpon>AsignacionInactiva.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\AsignacionInactiva.aspx.designer.cs">
+      <DependentUpon>AsignacionInactiva.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\AsignacionActiva.aspx.cs">
+      <DependentUpon>AsignacionActiva.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\AsignacionActiva.aspx.designer.cs">
+      <DependentUpon>AsignacionActiva.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\CambiarContraseña.aspx.cs">
+      <DependentUpon>CambiarContraseña.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\CambiarContraseña.aspx.designer.cs">
+      <DependentUpon>CambiarContraseña.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Inicio.aspx.cs">
+      <DependentUpon>Inicio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Inicio.aspx.designer.cs">
+      <DependentUpon>Inicio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\SolicitudAsignacion.aspx.cs">
+      <DependentUpon>SolicitudAsignacion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\SolicitudAsignacion.aspx.designer.cs">
+      <DependentUpon>SolicitudAsignacion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Computadora.aspx.cs">
+      <DependentUpon>Computadora.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Computadora.aspx.designer.cs">
+      <DependentUpon>Computadora.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Equipo.aspx.cs">
+      <DependentUpon>Equipo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Equipo.aspx.designer.cs">
+      <DependentUpon>Equipo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Espacio.aspx.cs">
+      <DependentUpon>Espacio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Espacio.aspx.designer.cs">
+      <DependentUpon>Espacio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Inventario.aspx.cs">
+      <DependentUpon>Inventario.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Inventario.aspx.designer.cs">
+      <DependentUpon>Inventario.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Permiso.aspx.cs">
+      <DependentUpon>Permiso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Permiso.aspx.designer.cs">
+      <DependentUpon>Permiso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProblemaFrecuente.aspx.cs">
+      <DependentUpon>ProblemaFrecuente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\ProblemaFrecuente.aspx.designer.cs">
+      <DependentUpon>ProblemaFrecuente.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Sistema.aspx.cs">
+      <DependentUpon>Sistema.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Sistema.aspx.designer.cs">
+      <DependentUpon>Sistema.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\Solicitud.aspx.cs">
+      <DependentUpon>Solicitud.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\Solicitud.aspx.designer.cs">
+      <DependentUpon>Solicitud.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="View\TipoEquipo.aspx.cs">
+      <DependentUpon>TipoEquipo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View\TipoEquipo.aspx.designer.cs">
+      <DependentUpon>TipoEquipo.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>59934</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44378/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
